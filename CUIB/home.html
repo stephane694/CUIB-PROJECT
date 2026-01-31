@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CUIB — Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-inner container">
+      <div class="contact">Contact: Lokar Road, Phone: +237-6XX-XXX-XXX</div>
+      <div class="auth-links"><a href="index.html">Sign In / Sign Up</a></div>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <header class="main-nav">
+    <div class="container nav-inner">
+      <div class="logo">CUIB</div>
+      <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About us</a>
+        <a href="courses.html">All Courses</a>
+        <a href="library.html">Library</a>
+        <a href="pastpapers.html">Past Papers</a>
+      </nav>
+      <div class="search-wrap">
+        <input class="search" placeholder="Search Course And Discount Courses" />
+        <button class="btn primary">SEARCH COURSE</button>
+      </div>
+      <div class="nav-contact">Contact: +237-6XX-XXX-XXX • info@cuib.edu</div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner container">
+      <div class="hero-content">
+        <h1>welcome to <strong>Catholic university institutes of Buea (Douala Campus)</strong></h1>
+        <p class="lead">Discover a supportive learning environment where academic excellence meets character formation and professional growth.</p>
+        <div class="hero-actions">
+          <a href="courses.html" class="btn primary">ALL COURSES</a>
+          <a href="#" class="btn ghost">READ MORE</a>
+        </div>
+      </div>
+
+      <div class="hero-icons">
+        <div class="icon">🏫<div>Academy</div></div>
+        <div class="icon">📝<div>Admission</div></div>
+        <div class="icon">📚<div>Courses</div></div>
+        <div class="icon">🎤<div>Seminar</div></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="welcome-card">
+      <h2>Welcome, <span id="name">User</span></h2>
+      <p>You are signed in with <strong id="email">user@example.com</strong>.</p>
+      <div class="form-row"><button id="signout" class="btn">Sign out</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>CUIB demo • Client-only authentication (localStorage)</p>
+  </footer>
+
+  <script>
+    (function(){
+      const current = localStorage.getItem('cuiB_current');
+      if(!current){ location.href = 'index.html'; return }
+      const users = JSON.parse(localStorage.getItem('cuiB_users') || '[]');
+      const user = users.find(u => u.email === current);
+      if(!user){ location.href = 'index.html'; return }
+      document.getElementById('name').textContent = user.name;
+      document.getElementById('email').textContent = user.email;
+      document.getElementById('signout').addEventListener('click', function(){
+        localStorage.removeItem('cuiB_current');
+        location.href = 'index.html';
+      });
+    })();
+  </script>
+</body>
+</html>
